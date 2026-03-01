@@ -4,6 +4,7 @@
 --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
+vim.opt.laststatus = 3
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = false
@@ -81,183 +82,7 @@ vim.o.scrolloff = 10
 -- See `:help 'confirm'`
 vim.o.confirm = true
 
--- [[ Basic Keymaps ]]
---  See `:help vim.keymap.set()`
-
--- Clear highlights on search when pressing <Esc> in normal mode
---  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
-
--- Write current file
-vim.keymap.set('n', '<leader>w', '<cmd>write<CR>')
--- Write and quit
-vim.keymap.set('n', '<leader>wq', '<cmd>wq<CR>')
-
--- Diagnostic keymaps
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
-
--- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
--- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
--- is not what someone will guess without a bit more experience.
---
--- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
--- or just use <C-\><C-n> to exit terminal mode
-vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
-
--- TIP: Disable arrow keys in normal mode
--- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
--- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
--- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
--- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
-vim.keymap.set('n', '<leader>ne', vim.cmd.Ex)
-
-vim.keymap.set('i', 'nn', '<Esc>')
-
--- neio movement layout + i/k/u custom logic
--- (recursive = true, i.e. noremap = false)
--- ------------------------------------------------------------
-
--- Normal / Visual / Operator-pending mode movement
-vim.keymap.set({ 'n', 'v', 'o' }, 'n', 'h', { noremap = false, silent = true }) -- left
-vim.keymap.set({ 'n', 'v', 'o' }, 'e', 'j', { noremap = false, silent = true }) -- down
-vim.keymap.set({ 'n', 'v', 'o' }, 'i', 'k', { noremap = false, silent = true }) -- up
-vim.keymap.set({ 'n', 'v', 'o' }, 'o', 'l', { noremap = false, silent = true }) -- right
-
--- Opposite direction (so both hjkl and neio work)
-vim.keymap.set({ 'n', 'v', 'o' }, 'h', 'n', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'j', 'e', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'k', 'u', { noremap = false, silent = true }) -- undo
-vim.keymap.set({ 'n', 'v', 'o' }, 'u', 'i', { noremap = false, silent = true }) -- insert mode
-vim.keymap.set({ 'n', 'v', 'o' }, 'l', 'o', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'o', 'l', { noremap = false, silent = true })
-------------------------------------------------------------
--- Uppercase equivalents
-------------------------------------------------------------
-vim.keymap.set({ 'n', 'v', 'o' }, 'N', 'H', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'E', 'J', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'I', 'K', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'O', 'L', { noremap = false, silent = true })
-
-vim.keymap.set({ 'n', 'v', 'o' }, 'H', 'N', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'J', 'E', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'K', 'U', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'U', 'I', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'L', 'O', { noremap = false, silent = true })
-vim.keymap.set({ 'n', 'v', 'o' }, 'O', 'L', { noremap = false, silent = true })
-
-------------------------------------------------------------
--- Window navigation (<C-w> prefix)
-------------------------------------------------------------
-vim.keymap.set('n', '<C-w>n', '<C-w>h', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>e', '<C-w>j', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>i', '<C-w>k', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>o', '<C-w>l', { noremap = false, silent = true })
-
-vim.keymap.set('n', '<C-w>h', '<C-w>n', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>j', '<C-w>e', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>k', '<C-w>u', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>u', '<C-w>i', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>l', '<C-w>o', { noremap = false, silent = true })
-
-------------------------------------------------------------
--- Window navigation (<C-w> prefix)
-------------------------------------------------------------
-vim.keymap.set('n', '<C-w>N', '<C-w>H', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>E', '<C-w>J', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>I', '<C-w>K', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>O', '<C-w>L', { noremap = false, silent = true })
-
-vim.keymap.set('n', '<C-w>H', '<C-w>N', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>J', '<C-w>E', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>K', '<C-w>U', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>U', '<C-w>I', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>L', '<C-w>O', { noremap = false, silent = true })
-
-------------------------------------------------------------
--- z-prefixed commands (scrolls, folds, etc.)
-------------------------------------------------------------
-vim.keymap.set('n', 'zn', 'zh', { noremap = false, silent = true })
-vim.keymap.set('n', 'ze', 'zj', { noremap = false, silent = true })
-vim.keymap.set('n', 'zi', 'zk', { noremap = false, silent = true })
-vim.keymap.set('n', 'zo', 'zl', { noremap = false, silent = true })
-
-vim.keymap.set('n', 'zh', 'zn', { noremap = false, silent = true })
-vim.keymap.set('n', 'zj', 'ze', { noremap = false, silent = true })
-vim.keymap.set('n', 'zk', 'zu', { noremap = false, silent = true })
-vim.keymap.set('n', 'zu', 'zi', { noremap = false, silent = true })
-vim.keymap.set('n', 'zl', 'zo', { noremap = false, silent = true })
-
-------------------------------------------------------------
--- g-prefixed motions
-------------------------------------------------------------
-vim.keymap.set('n', 'gn', 'gh', { noremap = false, silent = true })
-vim.keymap.set('n', 'ge', 'gj', { noremap = false, silent = true })
-vim.keymap.set('n', 'gi', 'gk', { noremap = false, silent = true })
-vim.keymap.set('n', 'go', 'gl', { noremap = false, silent = true })
-
-vim.keymap.set('n', 'gh', 'gn', { noremap = false, silent = true })
-vim.keymap.set('n', 'gj', 'ge', { noremap = false, silent = true })
-vim.keymap.set('n', 'gk', 'gu', { noremap = false, silent = true })
-vim.keymap.set('n', 'gu', 'gi', { noremap = false, silent = true })
-vim.keymap.set('n', 'gl', 'go', { noremap = false, silent = true })
-
-vim.keymap.set({ 'n', 'v' }, '<C-d>', '<C-d>zz')
-vim.keymap.set({ 'n', 'v' }, '<C-u>', '<C-u>zz')
-vim.keymap.set('n', 'h', 'nzzzv')
-vim.keymap.set('n', 'H', 'Nzzzv')
-vim.keymap.set({ 'n', 'v' }, 'dc', 'dd')
-
--- Create an autocmd group for netrw-specific keybindings
-vim.api.nvim_create_augroup('NetrwKeybindings', { clear = true })
-
--- Remap n to move down and p to move up in netrw
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'netrw',
-  group = 'NetrwKeybindings',
-  callback = function()
-    -- Set buffer-local keybindings
-    --   vim.api.nvim_buf_set_keymap(0, "n", "n", "h", { noremap = true, silent = true })
-    vim.api.nvim_buf_set_keymap(0, 'n', 'e', 'j', { noremap = true, silent = true })
-    vim.api.nvim_buf_set_keymap(0, 'n', 'i', 'k', { noremap = true, silent = true })
-    --    vim.api.nvim_buf_set_keymap(0, "n", "o", "l", { noremap = true, silent = true })
-
-    -- Set buffer-local keybindings for left and right (file navigation)
-    -- <C-h> to go up a directory (like h)
-    vim.api.nvim_buf_set_keymap(0, 'n', 'n', '-', { noremap = false, silent = true })
-
-    -- <C-l> to open a file or directory (like l)
-    vim.api.nvim_buf_set_keymap(0, 'n', 'o', '<CR>', { noremap = false, silent = true })
-  end,
-})
-
--- Keybinds to make split navigation easier.
---  Use CTRL+<hjkl> to switch between windows
---
---  See `:help wincmd` for a list of all window commands
-vim.keymap.set('n', '<leader><C-n>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<leader><C-o>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<leader><C-e>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<leader><C-i>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
-
--- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
--- vim.keymap.set("n", "<C-S-n>", "<C-w>H", { desc = "Move window to the left" })
--- vim.keymap.set("n", "<C-S-o>", "<C-w>L", { desc = "Move window to the right" })
--- vim.keymap.set("n", "<C-S-e>", "<C-w>J", { desc = "Move window to the lower" })
--- vim.keymap.set("n", "<C-S-i>", "<C-w>K", { desc = "Move window to the upper" })
-
--- [[ Basic Autocommands ]]
---  See `:help lua-guide-autocommands`
-
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
-vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function()
-    vim.hl.on_yank()
-  end,
-})
+require 'config.autocmds'
 
 -- [[ Install `lazy.nvim` plugin manager ]]
 --    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
@@ -283,7 +108,7 @@ rtp:prepend(lazypath)
 --
 --  To update plugins you can run
 --    :Lazy update
---
+
 -- NOTE: Here is where you install your plugins.
 require('lazy').setup({
   -- NOTE: Plugins can be added with a link (or for a github repo: 'owner/repo' link).
@@ -477,6 +302,7 @@ require('lazy').setup({
       local builtin = require 'telescope.builtin'
       vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = '[S]earch [H]elp' })
       vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[S]earch [K]eymaps' })
+      vim.keymap.set('n', '<leader>f', builtin.find_files, { desc = '[S]earch [F]iles' })
       vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = '[S]earch [F]iles' })
       vim.keymap.set('n', '<leader>ss', builtin.builtin, { desc = '[S]earch [S]elect Telescope' })
       vim.keymap.set('n', '<leader>sw', builtin.grep_string, { desc = '[S]earch current [W]ord' })
@@ -708,8 +534,9 @@ require('lazy').setup({
       --  By default, Neovim doesn't support everything that is in the LSP specification.
       --  When you add blink.cmp, luasnip, etc. Neovim now has *more* capabilities.
       --  So, we create new capabilities with blink.cmp, and then broadcast that to the servers.
-      local capabilities = require('blink.cmp').get_lsp_capabilities()
 
+      local blink = require 'blink.cmp'
+      local capabilities = blink.get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
       -- Enable the following language servers
       --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
       --
@@ -720,7 +547,7 @@ require('lazy').setup({
       --  - settings (table): Override the default settings passed when initializing the server.
       --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
       local servers = {
-        -- clangd = {},
+        clangd = {},
         -- gopls = {},
         -- pyright = {},
         -- rust_analyzer = {},
@@ -733,20 +560,20 @@ require('lazy').setup({
         ts_ls = {},
         --
 
-        lua_ls = {
-          -- cmd = { ... },
-          -- filetypes = { ... },
-          -- capabilities = {},
-          settings = {
-            Lua = {
-              completion = {
-                callSnippet = 'Replace',
-              },
-              -- You can toggle below to ignore Lua_LS's noisy `missing-fields` warnings
-              -- diagnostics = { disable = { 'missing-fields' } },
-            },
-          },
-        },
+        -- lua_ls = {
+        --   -- cmd = { ... },
+        --   -- filetypes = { ... },
+        --   -- capabilities = {},
+        --   settings = {
+        --     Lua = {
+        --       completion = {
+        --         callSnippet = 'Replace',
+        --       },
+        --       -- You can toggle below to ignore Lua_LS's noisy `missing-fields` warnings
+        --       -- diagnostics = { disable = { 'missing-fields' } },
+        --     },
+        --   },
+        -- },
       }
 
       -- Ensure the servers and tools above are installed
@@ -779,6 +606,10 @@ require('lazy').setup({
             -- certain features of an LSP (for example, turning off formatting for ts_ls)
             server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
             require('lspconfig')[server_name].setup(server)
+            require('lspconfig')[server_name].setup {
+              capabilities = capabilities,
+              settings = server.settings,
+            }
           end,
         },
       }
@@ -791,7 +622,7 @@ require('lazy').setup({
     cmd = { 'ConformInfo' },
     keys = {
       {
-        '<leader>f',
+        '<leader>fb',
         function()
           require('conform').format { async = true, lsp_format = 'fallback' }
         end,
@@ -825,29 +656,21 @@ require('lazy').setup({
       },
     },
   },
-
-  { -- Autocompletion
+  {
     'saghen/blink.cmp',
-    event = 'VimEnter',
     version = '1.*',
+
     dependencies = {
-      -- Snippet Engine
       {
         'L3MON4D3/LuaSnip',
         version = '2.*',
         build = (function()
-          -- Build Step is needed for regex support in snippets.
-          -- This step is not supported in many windows environments.
-          -- Remove the below condition to re-enable on windows.
           if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
             return
           end
           return 'make install_jsregexp'
         end)(),
         dependencies = {
-          -- `friendly-snippets` contains a variety of premade snippets.
-          --    See the README about individual language/framework/plugin snippets:
-          --    https://github.com/rafamadriz/friendly-snippets
           {
             'rafamadriz/friendly-snippets',
             config = function()
@@ -857,84 +680,142 @@ require('lazy').setup({
         },
         opts = {},
       },
+
       'folke/lazydev.nvim',
     },
-    --- @module 'blink.cmp'
-    --- @type blink.cmp.Config
-    opts = {
-      keymap = {
-        -- 'default' (recommended) for mappings similar to built-in completions
-        --   <c-y> to accept ([y]es) the completion.
-        --    This will auto-import if your LSP supports it.
-        --    This will expand snippets if the LSP sent a snippet.
-        -- 'super-tab' for tab to accept
-        -- 'enter' for enter to accept
-        -- 'none' for no mappings
-        --
-        -- For an understanding of why the 'default' preset is recommended,
-        -- you will need to read `:help ins-completion`
-        --
-        -- No, but seriously. Please read `:help ins-completion`, it is really good!
-        --
-        -- All presets have the following mappings:
-        -- <tab>/<s-tab>: move to right/left of your snippet expansion
-        -- <c-space>: Open menu or open docs if already open
-        -- <c-n>/<c-p> or <up>/<down>: Select next/previous item
-        -- <c-e>: Hide menu
-        -- <c-k>: Toggle signature help
-        --
-        -- See :h blink-cmp-config-keymap for defining your own keymap
-        preset = 'default',
 
-        -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
-        --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
-      },
-
-      appearance = {
-        -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-        -- Adjusts spacing to ensure icons are aligned
-        nerd_font_variant = 'mono',
-      },
-
-      completion = {
-        -- By default, you may press `<c-space>` to show the documentation.
-        -- Optionally, set `auto_show = true` to show the documentation after a delay.
-        documentation = { auto_show = false, auto_show_delay_ms = 500 },
-      },
-
-      sources = {
-        default = { 'lsp', 'path', 'snippets', 'lazydev' },
+    opts = function(_, opts)
+      -- Ensure LSP source is active
+      opts.sources = {
+        default = { 'lazydev', 'lsp', 'path', 'snippets', 'buffer' },
         providers = {
-          lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
+          lazydev = {
+            module = 'lazydev.integrations.blink',
+            score_offset = 100,
+          },
         },
-      },
+      }
 
-      snippets = { preset = 'luasnip' },
+      -- Optional but recommended
+      -- opts.completion.documentation.auto_show = true
 
-      -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
-      -- which automatically downloads a prebuilt binary when enabled.
-      --
-      -- By default, we use the Lua implementation instead, but you may enable
-      -- the rust implementation via `'prefer_rust_with_warning'`
-      --
-      -- See :h blink-cmp-config-fuzzy for more information
-      fuzzy = { implementation = 'lua' },
+      opts.signature = { enabled = true }
+      opts.keymap = { preset = 'default' }
 
-      -- Shows a signature help window while you type arguments for a function
-      signature = { enabled = true },
-    },
+      return opts
+    end,
   },
+  -- { -- Autocompletion
+  --   'saghen/blink.cmp',
+  --   event = 'VimEnter',
+  --   version = '1.*',
+  --   dependencies = {
+  --     -- Snippet Engine
+  --     {
+  --       'L3MON4D3/LuaSnip',
+  --       version = '2.*',
+  --       build = (function()
+  --         -- Build Step is needed for regex support in snippets.
+  --         -- This step is not supported in many windows environments.
+  --         -- Remove the below condition to re-enable on windows.
+  --         if vim.fn.has 'win32' == 1 or vim.fn.executable 'make' == 0 then
+  --           return
+  --         end
+  --         return 'make install_jsregexp'
+  --       end)(),
+  --       dependencies = {
+  --         -- `friendly-snippets` contains a variety of premade snippets.
+  --         --    See the README about individual language/framework/plugin snippets:
+  --         --    https://github.com/rafamadriz/friendly-snippets
+  --         {
+  --           'rafamadriz/friendly-snippets',
+  --           config = function()
+  --             require('luasnip.loaders.from_vscode').lazy_load()
+  --           end,
+  --         },
+  --       },
+  --       opts = {},
+  --     },
+  --     'folke/lazydev.nvim',
+  --   },
+  --   --- @module 'blink.cmp'
+  --   --- @type blink.cmp.Config
+  --   opts = {
+  --     keymap = {
+  --       -- 'default' (recommended) for mappings similar to built-in completions
+  --       --   <c-y> to accept ([y]es) the completion.
+  --       --    This will auto-import if your LSP supports it.
+  --       --    This will expand snippets if the LSP sent a snippet.
+  --       -- 'super-tab' for tab to accept
+  --       -- 'enter' for enter to accept
+  --       -- 'none' for no mappings
+  --       --
+  --       -- For an understanding of why the 'default' preset is recommended,
+  --       -- you will need to read `:help ins-completion`
+  --       --
+  --       -- No, but seriously. Please read `:help ins-completion`, it is really good!
+  --       --
+  --       -- All presets have the following mappings:
+  --       -- <tab>/<s-tab>: move to right/left of your snippet expansion
+  --       -- <c-space>: Open menu or open docs if already open
+  --       -- <c-n>/<c-p> or <up>/<down>: Select next/previous item
+  --       -- <c-e>: Hide menu
+  --       -- <c-k>: Toggle signature help
+  --       --
+  --       -- See :h blink-cmp-config-keymap for defining your own keymap
+  --       preset = 'default',
+  --
+  --       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
+  --       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
+  --     },
+  --
+  --     appearance = {
+  --       -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
+  --       -- Adjusts spacing to ensure icons are aligned
+  --       nerd_font_variant = 'mono',
+  --     },
+  --
+  --     completion = {
+  --       -- By default, you may press `<c-space>` to show the documentation.
+  --       -- Optionally, set `auto_show = true` to show the documentation after a delay.
+  --       documentation = { auto_show = false, auto_show_delay_ms = 500 },
+  --     },
+  --
+  --     sources = {
+  --       default = { 'lsp', 'path', 'snippets', 'lazydev' },
+  --       providers = {
+  --         lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
+  --       },
+  --     },
+  --
+  --     snippets = { preset = 'luasnip' },
+  --
+  --     -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
+  --     -- which automatically downloads a prebuilt binary when enabled.
+  --     --
+  --     -- By default, we use the Lua implementation instead, but you may enable
+  --     -- the rust implementation via `'prefer_rust_with_warning'`
+  --     --
+  --     -- See :h blink-cmp-config-fuzzy for more information
+  --     fuzzy = { implementation = 'lua' },
+  --
+  --     -- Shows a signature help window while you type arguments for a function
+  --     signature = { enabled = true },
+  --   },
+  -- },
 
   { -- You can easily change to a different colorscheme.
     -- Change the name of the colorscheme plugin below, and then
     -- change the command in the config to whatever the name of that colorscheme is.
     --
     -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-    'folke/tokyonight.nvim',
+    -- 'folke/tokyonight.nvim',
+    'rose-pine/neovim',
     priority = 1000, -- Make sure to load this before all the other start plugins.
     config = function()
       ---@diagnostic disable-next-line: missing-fields
-      require('tokyonight').setup {
+      -- require('tokyonight').setup {
+      require('rose-pine').setup {
         styles = {
           comments = { italic = false }, -- Disable italics in comments
         },
@@ -943,13 +824,20 @@ require('lazy').setup({
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load
       -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-night'
+      -- vim.cmd.colorscheme 'tokyonight-night'
+      vim.cmd.colorscheme 'rose-pine-moon'
 
       vim.api.nvim_set_hl(0, 'Normal', { bg = 'none' })
 
       vim.api.nvim_set_hl(0, 'NormalFloat', { bg = 'none' })
+      vim.api.nvim_set_hl(0, 'FloatBorder', { bg = 'none', fg = '#ea9a97' })
 
       vim.api.nvim_set_hl(0, 'NormalNC', { bg = 'none' })
+      vim.api.nvim_set_hl(0, 'NeoTreeNormal', { bg = 'none' })
+      vim.api.nvim_set_hl(0, 'NeoTreeNormalNC', { bg = 'none' })
+      vim.api.nvim_set_hl(0, 'WinSeparator', { fg = '#ea9a97', bg = 'NONE' })
+      -- Remove background from CursorLine everywhere
+      -- vim.api.nvim_set_hl(0, 'CursorLine', { bg = 'none', underline = true, bold = true, italic = true }) -- terminal
     end,
   },
 
@@ -965,7 +853,24 @@ require('lazy').setup({
       --  - va)  - [V]isually select [A]round [)]paren
       --  - yinq - [Y]ank [I]nside [N]ext [Q]uote
       --  - ci'  - [C]hange [I]nside [']quote
-      require('mini.ai').setup { n_lines = 500 }
+      require('mini.ai').setup {
+        n_lines = 500,
+
+        custom_textobjects = {
+          f = require('mini.ai').gen_spec.treesitter {
+            a = { '@function.outer', '@method.outer' },
+            i = { '@function.inner', '@method.inner' },
+          },
+          F = require('mini.ai').gen_spec.treesitter {
+            a = '@function.outer',
+            i = '@function.outer',
+          },
+          c = require('mini.ai').gen_spec.treesitter {
+            a = '@class.outer',
+            i = '@class.inner',
+          },
+        },
+      }
 
       -- Add/delete/replace surroundings (brackets, quotes, etc.)
       --
@@ -986,7 +891,7 @@ require('lazy').setup({
       -- cursor location to LINE:COLUMN
       ---@diagnostic disable-next-line: duplicate-set-field
       statusline.section_location = function()
-        return '%2l:%-2v'
+        return '%2l/%2L:%-2v'
       end
 
       -- ... and there is more!
@@ -1011,6 +916,7 @@ require('lazy').setup({
       },
       indent = { enable = true, disable = { 'ruby' } },
     },
+    dependencies = { 'nvim-treesitter/nvim-treesitter' },
     -- There are additional nvim-treesitter modules that you can use to interact
     -- with nvim-treesitter. You should go explore a few and see what interests you:
     --
@@ -1029,17 +935,18 @@ require('lazy').setup({
   --  Uncomment any of the lines below to enable them (you will need to restart nvim).
   --
   -- require 'kickstart.plugins.debug',
-  -- require 'kickstart.plugins.indent_line',
+  require 'kickstart.plugins.indent_line',
   -- require 'kickstart.plugins.lint',
-  -- require 'kickstart.plugins.autopairs',
-  -- require 'kickstart.plugins.neo-tree',
-  -- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
+  require 'kickstart.plugins.autopairs',
+  require 'kickstart.plugins.neo-tree',
+  require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
 
   -- NOTE: The import below can automatically add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --    This is the easiest way to modularize your config.
   --
   --  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
-  -- { import = 'custom.plugins' },
+  { import = 'custom.plugins' },
+
   --
   -- For additional information with loading, sourcing and examples see `:help lazy.nvim-🔌-plugin-spec`
   -- Or use telescope!
@@ -1066,6 +973,10 @@ require('lazy').setup({
     },
   },
 })
+
+-- require 'custom.setups.toggleterm'
+require 'config.keymaps'
+require 'config.harpoon'
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

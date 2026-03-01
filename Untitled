@@ -1,0 +1,16 @@
+
+;; Full function including variable declaration
+((lexical_declaration
+   (variable_declarator
+     value: (arrow_function))) @function.outer
+
+((lexical_declaration
+   (variable_declarator
+     value: (function_expression))) @function.outer
+
+;; Inner function (body only)
+((arrow_function
+   body: (_) @function.inner))
+
+((function_expression
+   body: (_) @function.inner))
