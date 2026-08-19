@@ -1,7 +1,5 @@
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
 
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
@@ -13,6 +11,7 @@ vim.keymap.set('n', '<leader>w', '<cmd>write<CR>')
 vim.keymap.set('n', '<leader>wq', '<cmd>wq<CR>')
 vim.keymap.set('n', '<leader>nv', '<cmd>:e ~/.config/nvim/init.lua<CR>')
 vim.keymap.set('n', '<leader>nk', '<cmd>:e ~/.config/nvim/lua/config/keymaps.lua<CR>')
+vim.keymap.set('n', '<leader>ns', '<cmd>:e ~/.config/nvim/snippets/<CR>')
 vim.keymap.set('n', '<A-h>', '<C-6>')
 
 -- Diagnostic keymaps
@@ -36,9 +35,16 @@ vim.keymap.set('n', '<leader>ne', vim.cmd.Ex)
 vim.keymap.set('i', 'sne', '<Esc><cmd>nohlsearch<CR>')
 
 vim.keymap.set({ 'i', 'c' }, '<C-h>', '<C-w>', { silent = true })
+vim.keymap.set({ 'i', 'c' }, '<C-BS>', '<C-w>', { silent = true })
+vim.keymap.set({ 'i', 'c' }, '<C-Del>', '<C-o>dw', { silent = true })
+vim.keymap.set({ 'i', 'c' }, '<Del>t', '<Esc>', { silent = true })
+vim.keymap.set({ 'i', 'c' }, '<Del>n', '<Esc>', { silent = true })
+vim.keymap.set({ 'i', 'c' }, '<leader><CR>', '<Esc>', { silent = true })
 
 vim.keymap.set({ 'n', 'v', 'o' }, 't', '/', { noremap = false, silent = false }) -- right
+vim.keymap.set('s', 't', 't', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, '/', 't', { noremap = false, silent = false }) -- right
+vim.keymap.set('s', '/', '/', { noremap = false, silent = false }) -- right
 
 -- neio movement layout + i/k/u custom logic
 -- (recursive = true, i.e. noremap = false)
@@ -46,45 +52,65 @@ vim.keymap.set({ 'n', 'v', 'o' }, '/', 't', { noremap = false, silent = false })
 
 -- Normal / Visual / Operator-pending mode movement
 vim.keymap.set({ 'n', 'v', 'o' }, 'n', 'h', { noremap = false, silent = true }) -- left
+vim.keymap.set('s', 'n', 'n', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'e', 'j', { noremap = false, silent = true }) -- down
+vim.keymap.set('s', 'e', 'e', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'i', 'k', { noremap = false, silent = true }) -- up
+vim.keymap.set('s', 'i', 'i', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'o', 'l', { noremap = false, silent = true }) -- right
+vim.keymap.set('s', 'o', 'o', { noremap = false, silent = false }) -- right
 
 -- Opposite direction (so both hjkl and neio work)
 vim.keymap.set({ 'n', 'v', 'o' }, 'h', 'n', { noremap = false, silent = true })
+vim.keymap.set('s', 'h', 'h', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'j', 'e', { noremap = false, silent = true })
+vim.keymap.set('s', 'j', 'j', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'k', 'u', { noremap = false, silent = true }) -- undo
+vim.keymap.set('s', 'k', 'k', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'u', 'i', { noremap = false, silent = true }) -- insert mode
+vim.keymap.set('s', 'u', 'u', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'l', 'o', { noremap = false, silent = true })
+vim.keymap.set('s', 'l', 'l', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'o', 'l', { noremap = false, silent = true })
+vim.keymap.set('s', 'o', 'o', { noremap = false, silent = false }) -- right
 ------------------------------------------------------------
 -- Uppercase equivalents
 ------------------------------------------------------------
 vim.keymap.set({ 'n', 'v', 'o' }, 'N', 'H', { noremap = false, silent = true })
+vim.keymap.set('s', 'N', 'N', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'E', 'J', { noremap = false, silent = true })
+vim.keymap.set('s', 'E', 'E', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'I', 'K', { noremap = false, silent = true })
+vim.keymap.set('s', 'I', 'I', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'O', 'L', { noremap = false, silent = true })
+vim.keymap.set('s', 'O', 'O', { noremap = false, silent = false }) -- right
 
 vim.keymap.set({ 'n', 'v', 'o' }, 'H', 'N', { noremap = false, silent = true })
+vim.keymap.set('s', 'H', 'H', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'J', 'E', { noremap = false, silent = true })
+vim.keymap.set('s', 'J', 'J', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'K', 'U', { noremap = false, silent = true })
+vim.keymap.set('s', 'K', 'K', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'U', 'I', { noremap = false, silent = true })
+vim.keymap.set('s', 'U', 'U', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'L', 'O', { noremap = false, silent = true })
+vim.keymap.set('s', 'L', 'L', { noremap = false, silent = false }) -- right
 vim.keymap.set({ 'n', 'v', 'o' }, 'O', 'L', { noremap = false, silent = true })
+vim.keymap.set('s', 'O', 'O', { noremap = false, silent = false }) -- right
 
 ------------------------------------------------------------
 -- Window navigation (<C-w> prefix)
 ------------------------------------------------------------
-vim.keymap.set('n', '<C-w>n', '<C-w>h', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>e', '<C-w>j', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>i', '<C-w>k', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>o', '<C-w>l', { noremap = false, silent = true })
+vim.keymap.set('n', '<leader>rn', '<C-w>h', { noremap = false, silent = true })
+vim.keymap.set('n', '<leader>re', '<C-w>j', { noremap = false, silent = true })
+vim.keymap.set('n', '<leader>ri', '<C-w>k', { noremap = false, silent = true })
+vim.keymap.set('n', '<leader>ro', '<C-w>l', { noremap = false, silent = true })
 
-vim.keymap.set('n', '<C-w>h', '<C-w>n', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>j', '<C-w>e', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>k', '<C-w>u', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>u', '<C-w>i', { noremap = false, silent = true })
-vim.keymap.set('n', '<C-w>l', '<C-w>o', { noremap = false, silent = true })
+-- vim.keymap.set('n', '<C-w>h', '<C-w>n', { noremap = false, silent = true })
+-- vim.keymap.set('n', '<C-w>j', '<C-w>e', { noremap = false, silent = true })
+-- vim.keymap.set('n', '<C-w>k', '<C-w>u', { noremap = false, silent = true })
+-- vim.keymap.set('n', '<C-w>u', '<C-w>i', { noremap = false, silent = true })
+-- vim.keymap.set('n', '<C-w>l', '<C-w>o', { noremap = false, silent = true })
 
 ------------------------------------------------------------
 -- Window navigation (<C-w> prefix)
@@ -128,12 +154,15 @@ vim.keymap.set('n', 'gk', 'gu', { noremap = false, silent = true })
 vim.keymap.set('n', 'gu', 'gi', { noremap = false, silent = true })
 vim.keymap.set('n', 'gl', 'go', { noremap = false, silent = true })
 
-vim.keymap.set({ 'n', 'v' }, '<C-d>', '<C-d>zz')
-vim.keymap.set({ 'n', 'v' }, '<C-u>', '<C-u>zz')
 vim.keymap.set('n', 'h', 'nzzzv')
 vim.keymap.set('n', 'H', 'Nzzzv')
 vim.keymap.set({ 'n', 'v' }, 'dc', 'dd')
 vim.keymap.set('n', 'N', '/')
+
+-- Rebind move half page up and down
+vim.keymap.set({ 'n', 'v' }, '<C-e>', '<C-d>zzzv')
+vim.keymap.set({ 'n', 'v' }, '<C-u>', '<C-e>')
+vim.keymap.set({ 'n', 'v' }, '<C-i>', '<C-u>zzzv')
 
 -- Create an autocmd group for netrw-specific keybindings
 vim.api.nvim_create_augroup('NetrwKeybindings', { clear = true })
@@ -177,3 +206,23 @@ vim.keymap.set('n', '<leader><C-i>', '<C-w><C-k>', { desc = 'Move focus to the u
 -- vim.keymap.set("n", "<C-S-o>", "<C-w>L", { desc = "Move window to the right" })
 -- vim.keymap.set("n", "<C-S-e>", "<C-w>J", { desc = "Move window to the lower" })
 -- vim.keymap.set("n", "<C-S-i>", "<C-w>K", { desc = "Move window to the upper" })
+--
+--
+--
+--
+--
+-- Creates the file if missing, then opens it
+vim.keymap.set('n', '<leader>gf', function()
+  local current_file_dir = vim.fn.expand '%:p:h'
+  local word = vim.fn.expand '<cfile>'
+  local new_file_path = current_file_dir .. '/' .. word
+
+  if vim.fn.filereadable(new_file_path) == 0 then
+    local dir = vim.fn.fnamemodify(new_file_path, ':h')
+    vim.fn.mkdir(dir, 'p')
+    io.open(new_file_path, 'w'):close()
+    vim.notify('Created: ' .. new_file_path, vim.log.levels.INFO)
+  end
+
+  vim.cmd('edit ' .. vim.fn.fnameescape(new_file_path))
+end, { desc = 'Create and open file under cursor' })

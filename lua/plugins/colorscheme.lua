@@ -13,6 +13,13 @@ return { -- You can easily change to a different colorscheme.
       styles = {
         comments = { italic = false }, -- Disable italics in comments
       },
+      variant = { 'moon' },
+      palette = {
+        moon = {
+          foam = '#74C7D6',
+          rose = '#ea9a97',
+        },
+      },
     }
 
     -- Load the colorscheme here.
@@ -30,6 +37,14 @@ return { -- You can easily change to a different colorscheme.
     vim.api.nvim_set_hl(0, 'NeoTreeNormal', { bg = 'none' })
     vim.api.nvim_set_hl(0, 'NeoTreeNormalNC', { bg = 'none' })
     vim.api.nvim_set_hl(0, 'WinSeparator', { fg = '#ea9a97', bg = 'NONE' })
+
+    vim.api.nvim_set_hl(0, 'IblScope', { fg = '#907aa9' })
+    -- Make folded lines transparent
+    vim.api.nvim_set_hl(0, 'Folded', { bg = 'none' })
+
+    -- Optional: also remove background from fold column
+    vim.api.nvim_set_hl(0, 'FoldColumn', { bg = 'none' })
+    -- vim.api.nvim_set_hl(0, 'IblScope', { fg = '#AD93CC' })
     -- Remove background from CursorLine everywhere
     -- vim.api.nvim_set_hl(0, 'CursorLine', { bg = 'none', underline = true, bold = true, italic = true }) -- terminal
   end,

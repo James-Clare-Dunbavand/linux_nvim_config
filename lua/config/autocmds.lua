@@ -103,4 +103,27 @@ local function toggle_position()
 end
 
 vim.api.nvim_create_user_command('Floaterminal', toggle_position, {})
-vim.keymap.set({ 'n', 't' }, '<leader>tt', toggle_position)
+vim.keymap.set({ 'n', 't' }, '<leader>ts', toggle_position)
+vim.keymap.set({ 'n', 't' }, '<leader>tr', function()
+  toggle_position()
+  toggle_position()
+  vim.defer_fn(function()
+    local esc = vim.api.nvim_replace_termcodes('<C-\\><C-n>', true, false, true)
+    vim.api.nvim_feedkeys(esc, 'n', false)
+  end, 10)
+end)
+
+-- Where views are stored
+vim.o.viewdir = vim.fn.stdpath 'state' .. '/view//'
+vim.o.viewoptions = 'folds,cursor'
+
+-- Auto-save and load folds
+vim.api.nvim_create_autocmd('BufWinLeave', {
+  pattern = '*.*',
+  command = 'mkview',
+})
+
+vim.api.nvim_create_autocmd('BufWinEnter', {
+  pattern = '*.*',
+  command = 'silent! loadview',
+})

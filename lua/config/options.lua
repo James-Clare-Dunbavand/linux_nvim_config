@@ -14,6 +14,15 @@ vim.o.number = true
 --  Experiment for yourself to see if you like it!
 vim.o.relativenumber = true
 
+-- Enable folding
+vim.o.foldmethod = 'indent'
+
+-- Start with folds open (optional)
+vim.o.foldlevel = 99
+
+-- Optional: nicer fold text
+vim.o.foldtext = 'v:lua.vim.treesitter.foldtext()'
+
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
 
@@ -51,6 +60,18 @@ vim.o.timeoutlen = 300
 vim.o.splitright = true
 vim.o.splitbelow = true
 
+vim.opt.expandtab = true -- convert tabs to spaces
+vim.opt.shiftwidth = 4 --Amount to indent with << and >
+
+vim.opt.tabstop = 4 --How many spaces are shown per Tab
+vim.opt.softtabstop = 4 --How many spaces are applied per Tab
+
+vim.opt.smarttab = true
+vim.opt.smartindent = true
+vim.opt.autoindent = true
+
+vim.opt.breakindent = true --indenting when line is longer than screen.
+
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
 --  and `:help 'listchars'`
@@ -75,3 +96,5 @@ vim.o.scrolloff = 10
 -- instead raise a dialog asking if you wish to save the current file(s)
 -- See `:help 'confirm'`
 vim.o.confirm = true
+
+vim.opt.undofile = true --Store undo history even after nvim close.

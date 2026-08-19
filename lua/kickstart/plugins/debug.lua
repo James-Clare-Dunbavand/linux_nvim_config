@@ -23,6 +23,11 @@ return {
 
     -- Add your own debuggers here
     'leoluz/nvim-dap-go',
+    'theHamsta/nvim-dap-virtual-text',
+    'nvim-neotest/neotest',
+    'nvim-neotest/neotest-jest', -- or vitest adapter if needed
+    'nvim-lua/plenary.nvim',
+    'antoinemadec/FixCursorHold.nvim',
   },
   keys = {
     -- Basic debugging keymaps, feel free to change to your liking!
@@ -76,6 +81,168 @@ return {
       end,
       desc = 'Debug: See last session result.',
     },
+
+    {
+      '<leader>da',
+      function()
+        require('dap').run(require('dap').configurations.javascript[2])
+      end,
+      desc = 'Debug: Attach (Node)',
+    },
+    {
+      '<leader>dt',
+      function()
+        local dap = require 'dap'
+        if dap.session() then
+          dap.terminate()
+        else
+          dap.continue()
+        end
+      end,
+      desc = 'Debug: Toggle Debugger',
+    },
+    {
+      '<leader>du',
+      function()
+        local dapui = require 'dapui'
+        dapui.close()
+        dapui.open { reset = true }
+      end,
+      desc = 'Debug: Reset UI layout',
+    },
+    {
+      '<leader>dh',
+      function()
+        require('dap.ui.widgets').hover()
+      end,
+      desc = 'Debug: Hover Variables',
+    },
+    {
+      '<leader>dl',
+      function()
+        require('dap').run_last()
+      end,
+      desc = 'Debug: Run Last',
+    },
+    {
+      '<leader>drp',
+      function()
+        require('dap').repl.toggle()
+      end,
+      desc = 'Debug: Toggle REPL',
+    },
+
+    {
+      '<leader>ds',
+      function()
+        local widgets = require 'dap.ui.widgets'
+        if _G.__dap_sidebar and _G.__dap_sidebar.win and vim.api.nvim_win_is_valid(_G.__dap_sidebar.win) then
+          _G.__dap_sidebar.close()
+          _G.__dap_sidebar = nil
+        else
+          _G.__dap_sidebar = widgets.sidebar(widgets.scopes)
+          _G.__dap_sidebar.open()
+        end
+      end,
+      desc = 'Debug: Toggle Scopes Sidebar',
+    },
+    {
+      '<leader>dv',
+      function()
+        require('nvim-dap-virtual-text').toggle()
+      end,
+      desc = 'Debug: Toggle Virtual Text',
+    },
+
+    {
+      '<leader>dw',
+      function()
+        require('dap.ui.widgets').expression()
+      end,
+      desc = 'Debug: Add Watch Expression',
+    },
+    {
+      '<leader>dW',
+      function()
+        local widgets = require 'dap.ui.widgets'
+        widgets.sidebar(widgets.frames).open() -- optional helper
+      end,
+      desc = 'Debug: Open Frames',
+    },
+    -- ▶️ Run nearest test
+    {
+      '<leader>tt',
+      function()
+        require('neotest').run.run()
+      end,
+      desc = 'Test: Run nearest',
+    },
+
+    -- 🐞 Debug nearest test (DAP integration)
+    {
+      '<leader>td',
+      function()
+        require('neotest').run.run { strategy = 'dap' }
+      end,
+      desc = 'Test: Debug nearest',
+    },
+
+    -- ▶️ Run current file
+    {
+      '<leader>tf',
+      function()
+        require('neotest').run.run(vim.fn.expand '%')
+      end,
+      desc = 'Test: Run file',
+    },
+
+    -- 🐞 Debug current file
+    {
+      '<leader>tF',
+      function()
+        require('neotest').run.run {
+          vim.fn.expand '%',
+          strategy = 'dap',
+        }
+      end,
+      desc = 'Test: Debug file',
+    },
+
+    -- 📊 Test summary panel
+    {
+      '<leader>tm',
+      function()
+        require('neotest').summary.toggle()
+      end,
+      desc = 'Test: Toggle summary',
+    },
+
+    -- 📄 Output panel
+    {
+      '<leader>to',
+      function()
+        require('neotest').output.open { enter = true }
+      end,
+      desc = 'Test: Show output',
+    },
+
+    -- 🔁 Re-run last test
+    {
+      '<leader>tl',
+      function()
+        require('neotest').run.run_last()
+      end,
+      desc = 'Test: Run last',
+    },
+
+    -- ❌ Stop test
+    {
+      '<leader>tS',
+      function()
+        require('neotest').run.stop()
+      end,
+      desc = 'Test: Stop',
+    },
   },
   config = function()
     local dap = require 'dap'
@@ -95,10 +262,62 @@ return {
       ensure_installed = {
         -- Update this to ensure that you have the debuggers for the langs you want
         'delve',
+        'js-debug-adapter',
       },
     }
 
-    -- Dap UI setup
+    dap.adapters['pwa-node'] = {
+      type = 'server',
+      host = 'localhost',
+      port = '${port}',
+      executable = {
+        command = 'node',
+        args = {
+          vim.fn.stdpath 'data' .. '/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js',
+          '${port}',
+        },
+      },
+    }
+
+    for _, language in ipairs { 'javascript', 'typescript' } do
+      dap.configurations[language] = {
+        {
+          type = 'pwa-node',
+          request = 'launch',
+          name = 'Launch file',
+          program = '${file}',
+          cwd = vim.fn.getcwd(),
+        },
+        {
+          type = 'pwa-node',
+          request = 'attach',
+          name = 'Attach',
+          processId = require('dap.utils').pick_process,
+          cwd = vim.fn.getcwd(),
+        },
+      }
+    end -- Dap UI setup
+
+    vim.fn.sign_define('DapBreakpoint', {
+      text = '⚪',
+      texthl = 'DapBreakpointSymbol',
+      linehl = 'DapBreakpoint',
+      numhl = 'DapBreakpoint',
+    })
+
+    vim.fn.sign_define('DapStopped', {
+      text = '🔴',
+      texthl = 'yellow',
+      linehl = 'DapBreakpoint',
+      numhl = 'DapBreakpoint',
+    })
+    vim.fn.sign_define('DapBreakpointRejected', {
+      text = '⭕',
+      texthl = 'DapStoppedSymbol',
+      linehl = 'DapBreakpoint',
+      numhl = 'DapBreakpoint',
+    })
+
     -- For more information, see |:help nvim-dap-ui|
     dapui.setup {
       -- Set icons to characters that are more likely to work in every terminal.
@@ -118,6 +337,79 @@ return {
           disconnect = '⏏',
         },
       },
+      expand_lines = true,
+      -- controls = { enabled = false }, -- no extra play/step buttons
+      floating = { border = 'rounded' },
+
+      -- Set dapui window
+      render = {
+        max_type_length = 60,
+        max_value_lines = 200,
+      },
+
+      layouts = {
+        {
+          elements = {
+            { id = 'scopes', size = 1.0 }, -- 100% of this panel is scopes
+          },
+          size = 15, -- height in lines (adjust to taste)
+          position = 'bottom', -- "left", "right", "top", "bottom"
+        },
+      },
+      mappings = {
+        edit = 'j',
+        open = 'l',
+        expand = { '<CR>', '<2-LeftMouse>' },
+      },
+    }
+
+    local neotest = require 'neotest'
+
+    neotest.setup {
+      adapters = {
+        require 'neotest-jest' {
+          jestCommand = 'npm test --',
+          jestConfigFile = 'jest.config.js', -- optional
+          env = { CI = true },
+          cwd = function()
+            return vim.fn.getcwd()
+          end,
+        },
+      },
+      quickfix = {
+        open = false,
+      },
+      output = {
+        open_on_run = false,
+      },
+    }
+    vim.fn.sign_define('NeotestPassed', { text = '✓' })
+    vim.fn.sign_define('NeotestFailed', { text = '✗' })
+    vim.fn.sign_define('NeotestRunning', { text = '…' })
+
+    require('nvim-dap-virtual-text').setup {
+      enabled = true,
+      enabled_commands = true,
+
+      highlight_changed_variables = true,
+      highlight_new_as_changed = false,
+
+      show_stop_reason = true,
+
+      commented = false, -- shows inline without comment prefix
+
+      only_first_definition = true,
+      all_references = false,
+
+      virt_text_pos = 'eol', -- end of line (best default)
+      -- alternatives: 'inline', 'overlay', 'right_align'
+
+      all_frames = false,
+
+      virt_lines = false, -- keep this false unless you want multiline blocks
+
+      -- virt_lines = true,
+      -- virt_text_pos = 'inline', -- required combo
     }
 
     -- Change breakpoint icons
@@ -135,6 +427,12 @@ return {
     dap.listeners.after.event_initialized['dapui_config'] = dapui.open
     dap.listeners.before.event_terminated['dapui_config'] = dapui.close
     dap.listeners.before.event_exited['dapui_config'] = dapui.close
+    dap.listeners.before.event_terminated['dap_sidebar'] = function()
+      if _G.__dap_sidebar then
+        _G.__dap_sidebar.close()
+        _G.__dap_sidebar = nil
+      end
+    end
 
     -- Install golang specific config
     require('dap-go').setup {
